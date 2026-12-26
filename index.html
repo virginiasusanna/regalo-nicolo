@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Un regalo per Nicolò</title>
+<meta name="claude:search" content="Biglietto regalo interattivo per un concerto. Si gratta la patina argentata con il dito o il mouse per scoprire l'evento, poi si gira il biglietto per leggere la dedica si guarda un breve video e si segue il conto alla rovescia. Scena di luna park al tramonto con ruota panoramica, in rosso, arancio e giallo. Gratta e vinci, gift card, scratch card, countdown.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Work+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--red:#c9241b;--orange:#ff9a3d;--paper:#fff3dc;--ink:#2b0918;--yel:#ffd21f;--big:"Bowlby One",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:#fff;font:16px/1.5 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+main{min-height:100%;display:grid;grid-template-rows:1fr auto}
+h1,h2,p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app">
+<style>
+.sky{position:relative;overflow:hidden;background:linear-gradient(#b51a1c,#dd3a20 45%,#ff9a3d);display:grid;align-content:center;justify-items:center;gap:clamp(18px,4vh,36px);padding:clamp(20px,4vh,44px) 16px clamp(64px,11vh,110px)}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.sky>h1,.card{position:relative}
+h1{font:400 clamp(27px,4.2vw,46px)/1.08 var(--big);text-align:center;text-wrap:balance;text-shadow:0 3px 0 #7d1016}
+.wheel{transform-origin:600px 480px;animation:spin 90s linear infinite}
+.cab{transform-box:fill-box;transform-origin:50% 0;animation:spin 90s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lamp{fill:#ffc27a;transition:fill .8s}
+.open .lamp{fill:#fffbe0}
+.beam{opacity:0;transition:opacity 1.2s}.open .beam{opacity:.2}
+</style>
+<section class="sky">
+<svg class="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="600" cy="560" r="330" fill="#ffc05c" opacity=".55"/>
+<path d="M0 640Q180 560 360 620T760 610T1200 590V800H0Z" fill="#e4552a"/>
+<path class="beam" d="M140 700L-60 0H180ZM1060 700L1020 0H1260Z" fill="#fff"/>
+<path d="M600 480L455 800H490L600 520L710 800H745Z" fill="#7d1016"/>
+<g class="wheel" id="wheel"></g>
+<circle cx="600" cy="480" r="26" fill="#7d1016"/><circle cx="600" cy="480" r="11" class="lamp"/>
+<g><path d="M60 800V660H330V800Z" fill="#fff3dc"/><path d="M60 660H105V800H60ZM150 660H195V800H150ZM240 660H285V800H240Z" fill="#ffd21f"/><path d="M285 660H330V800H285Z" fill="#cdbb9f"/><path d="M195 540L30 665H360Z" fill="#ffd21f"/><path d="M195 540L250 665H360Z" fill="#d99e10"/><path d="M195 540L140 665H195Z" fill="#fff3dc"/><path d="M195 540V505L235 518L195 530" fill="#fff3dc"/></g>
+<g><path d="M860 800V640H1150V800Z" fill="#5a0d1c"/><path d="M885 665H1125V800H885Z" fill="#8f1520"/><path d="M845 610H1165V645H845Z" fill="#fff3dc"/><path d="M1060 610H1165V645H1060Z" fill="#cdbb9f"/><path d="M870 690H925V800H870ZM1085 690H1140V800H1085Z" fill="#2b0918"/><circle cx="897" cy="722" r="17" fill="#6d2036"/><circle cx="1112" cy="722" r="17" fill="#6d2036"/><g id="bulbs"></g></g>
+<path id="crowd" fill="#2b0918"/>
+</svg>
+<h1 id="title" aria-live="polite">Nicolò, c'è un regalo per te</h1>
+
+<style>
+.card{--s:176px;width:min(700px,100%);perspective:1600px;filter:drop-shadow(0 16px 0 rgba(70,8,20,.35))}
+.in{display:grid;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.9,.3,1)}
+.flip .in{transform:rotateY(180deg)}
+.face{grid-area:1/1;position:relative;overflow:hidden;border-radius:14px;min-height:300px;background:var(--paper);color:var(--ink);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+--m1:radial-gradient(circle 13px at var(--x) 0,#0000 96%,#000);--m2:radial-gradient(circle 13px at var(--x) 100%,#0000 96%,#000);
+-webkit-mask:var(--m1),var(--m2);-webkit-mask-composite:source-in;mask:var(--m1),var(--m2);mask-composite:intersect}
+.front{--x:calc(100% - var(--s));display:grid;grid-template-columns:1fr var(--s)}
+.back{--x:var(--s);transform:rotateY(180deg);background:var(--yel);color:var(--ink);padding:32px 36px 32px calc(var(--s) + 32px);display:grid;align-content:center;gap:14px}
+.back::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--s);border-right:3px dashed var(--ink);background:repeating-linear-gradient(45deg,#c9241b 0 16px,#ffd21f 16px 32px)}
+.back p{font-size:18px}.back .sig{font:400 26px/1.1 var(--big)}
+.info{padding:26px 28px;display:grid;align-content:space-between;gap:16px}
+.info h2{font:400 clamp(58px,13vw,104px)/.95 var(--big);color:var(--red);margin-left:-3px}
+.info .park{font:400 clamp(19px,3.4vw,26px)/1.1 var(--big)}
+dl{margin:0;display:flex;flex-wrap:wrap;gap:10px 28px}dt{font-size:14px}dd{margin:0;font-weight:700;font-size:17px;line-height:1.3}
+.stub{background:var(--red);color:#fff;border-left:3px dashed var(--paper);padding:24px 18px;display:grid;align-content:space-between}
+.stub b{display:block;font:400 25px/1.1 var(--big)}
+canvas{position:absolute;inset:0;width:100%;height:100%;background:#c9ccd2;cursor:grab;touch-action:none;transition:opacity .7s}
+.open canvas{opacity:0;pointer-events:none}
+@media(max-width:560px){
+.card{--s:104px;max-width:350px}
+.face{min-height:400px;--m1:radial-gradient(circle 13px at 0 calc(100% - var(--s)),#0000 96%,#000);--m2:radial-gradient(circle 13px at 100% calc(100% - var(--s)),#0000 96%,#000)}
+.front{grid-template:1fr var(--s)/1fr}.stub{border-left:0;border-top:3px dashed var(--paper);grid-template-columns:1fr 1fr;align-content:center;gap:12px;padding:16px 26px}
+.info{padding:24px}
+.back{padding:28px 28px calc(var(--s) + 20px)}.back::before{inset:auto 0 0;width:auto;height:var(--s);border-right:0;border-top:3px dashed var(--ink)}
+}
+</style>
+<div class="card" id="card"><div class="in">
+<article class="face front" id="front">
+<div class="info">
+<div><h2>Salmo</h2><p class="park">Lebonski Park 2027</p></div>
+<dl><div><dt>Quando</dt><dd>Sabato 29 maggio 2027<br>ore 21:00</dd></div><div><dt>Dove</dt><dd>Fiera Milano Live<br>Rho</dd></div></dl>
+</div>
+<div class="stub"><div>Per<b>Nicolò</b></div><div>Da<b>Virginia</b></div></div>
+<canvas id="foil" aria-hidden="true"></canvas>
+</article>
+<article class="face back" id="back" aria-hidden="true">
+<p class="sig">Nicolò,</p>
+<p>il 29 maggio hai già un impegno: Salmo dal vivo a Lebonski Park. Tu porta la voce, al biglietto ho pensato io.</p>
+<p><b>Auguri amore, ti amo tanto.</b></p>
+<p class="sig">Virginia</p>
+</article>
+</div></div>
+</section>
+
+<style>
+footer{position:relative;margin-top:-2px;background:var(--ink);padding:6px 16px max(20px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:14px;text-align:center}
+.slot{display:grid;justify-items:center;align-items:center}.slot>*{grid-area:1/1}
+.count{display:flex;gap:clamp(16px,5vw,36px);visibility:hidden}.count b{display:block;font:400 clamp(30px,8vw,44px)/1 var(--big);font-variant-numeric:tabular-nums;color:var(--yel)}
+.open .count{visibility:visible}.open .hint{visibility:hidden}
+.hint{font-size:18px;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+button{font:700 16px "Work Sans",sans-serif;min-height:46px;padding:0 18px;border-radius:99px;border:2px solid var(--yel);background:none;color:var(--yel);cursor:pointer}
+#watch,#big{background:var(--yel);color:var(--ink)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+small{font-size:13px;color:#e3c3c9}
+.bit{position:fixed;width:10px;height:16px;pointer-events:none;z-index:9}
+</style>
+<footer>
+<div class="slot"><p class="hint">Gratta il biglietto con il dito o il mouse</p>
+<div class="count" id="count" role="timer"></div></div>
+<div class="btns"><button id="skip">Scopri subito</button><button id="watch" hidden>Guarda il video</button><button id="flip" hidden>Leggi la dedica</button><button id="again" hidden>Ricomincia</button></div>
+<small>Biglietto ricordo: all'ingresso serve quello di TicketOne.</small>
+</footer>
+</main>
+<style>
+dialog{border:0;padding:0;margin:auto;background:none;color:#fff;max-width:none;max-height:none;overflow:visible}
+dialog::backdrop{background:rgba(43,9,24,.92)}
+.film{position:relative;height:min(82dvh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;border:6px solid var(--yel);border-radius:18px;overflow:hidden;background:#000}
+video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+#big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
+#shut{display:block;margin:12px auto 0}
+</style>
+<dialog id="dlg" aria-label="Video di Lebonski Park">
+<div class="film"><video id="vid" src="video.mp4" preload="auto" playsinline controls></video><button id="big" hidden>Fai partire il video</button></div>
+<button id="shut">Torna al biglietto</button>
+</dialog>
+<script>
+{
+const $=i=>document.getElementById(i),app=$('app'),card=$('card'),cv=$('foil'),ctx=cv.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Scena
+const N=12,R=270,cols=['#fff3dc','#ffd21f','#c9241b'];
+let w=`<g fill="none" stroke="#7d1016"><circle cx="600" cy="480" r="${R}" stroke-width="12"/><circle cx="600" cy="480" r="${R-46}" stroke-width="5"/></g>`,cabs='';
+for(let i=0;i<N;i++){const a=i/N*2*Math.PI,x=600+R*Math.cos(a),y=480+R*Math.sin(a);
+w+=`<path d="M600 480L${x} ${y}" stroke="#7d1016" stroke-width="6"/><circle class="lamp" cx="${600+(R-23)*Math.cos(a+.26)}" cy="${480+(R-23)*Math.sin(a+.26)}" r="7"/>`;
+cabs+=`<g class="cab"><path d="M${x-30} ${y+26}Q${x} ${y-26} ${x+30} ${y+26}Z" fill="#7d1016"/><path d="M${x-30} ${y+26}H${x+30}L${x+22} ${y+58}H${x-22}Z" fill="${cols[i%3]}"/></g>`}
+$('wheel').innerHTML=w+cabs;
+$('bulbs').innerHTML=[...Array(11)].map((_,i)=>`<circle class="lamp" cx="${860+i*29}" cy="627" r="7"/>`).join('');
+let d='M0 800V768';
+for(let x=0;x<1200;x+=40){const h=758-(x*7%23);d+=`L${x+6} 772Q${x+8} ${h-16} ${x+20} ${h-16}T${x+34} 772`;if(x%120===40)d+=`L${x+35} ${h-48}L${x+42} ${h-48}L${x+43} 775`}
+$('crowd').setAttribute('d',d+'L1200 800Z');
+// Patina da grattare
+let open=false,cells=new Set(),last=null;
+function foil(){
+ const W=cv.clientWidth,H=cv.clientHeight,r=Math.min(devicePixelRatio||1,2);
+ cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0);ctx.globalCompositeOperation='source-over';
+ const g=ctx.createLinearGradient(0,0,W,H);[['0','#aeb3bb'],['.3','#e9ebee'],['.5','#bfc4cb'],['.72','#f1f2f4'],['1','#a6abb4']].forEach(s=>g.addColorStop(+s[0],s[1]));
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='rgba(90,96,108,.16)';
+ for(let y=14,k=0;y<H;y+=26,k++)for(let x=(k%2)*13+10;x<W;x+=26){ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill()}
+ ctx.fillStyle='#4b1023';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.font=`400 ${Math.min(W/8,62)}px "Bowlby One",Impact,sans-serif`;ctx.fillText('Gratta qui',W/2,H/2);
+ cv.style.background='none';cells.clear();last=null;
+}
+function rub(e){
+ const W=cv.clientWidth,H=cv.clientHeight,x=e.offsetX,y=e.offsetY,rad=Math.max(26,W/18);
+ ctx.globalCompositeOperation='destination-out';ctx.lineCap='round';ctx.lineWidth=rad*2;
+ const p=last||{x,y};ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(x+.01,y);ctx.stroke();
+ const n=Math.ceil(Math.hypot(x-p.x,y-p.y)/10)||1;
+ for(let i=0;i<=n;i++){const a=p.x+(x-p.x)*i/n,b=p.y+(y-p.y)*i/n;
+  for(let c=0;c<20;c++)for(let q=0;q<12;q++)if(Math.hypot((c+.5)*W/20-a,(q+.5)*H/12-b)<rad)cells.add(c*12+q)}
+ last={x,y};if(cells.size>240*.5)reveal();
+}
+cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch{}last=null;rub(e)});
+cv.addEventListener('pointermove',e=>{if(last&&!open)rub(e)});
+for(const t of['pointerup','pointercancel'])cv.addEventListener(t,()=>{const was=last;last=null;if(was&&open&&!calm&&t==='pointerup')film()});
+function state(v){
+ open=v;app.classList.toggle('open',v);$('skip').hidden=v;$('watch').hidden=$('flip').hidden=$('again').hidden=!v;
+ $('title').textContent=v?'Nicolò, vai da Salmo!':"Nicolò, c'è un regalo per te";turn(false);
+}
+function turn(v){card.classList.toggle('flip',v);$('front').setAttribute('aria-hidden',v);$('back').setAttribute('aria-hidden',!v);$('flip').textContent=v?'Torna davanti':'Leggi la dedica'}
+function reveal(){if(open)return;const f=document.activeElement===$('skip');state(true);if(f)$('watch').focus();if(!calm){party();if(!last)film()}}
+function party(){
+ const c=card.getBoundingClientRect(),cs=['#fff3dc','#ffd21f','#ffc05c','#c9241b'];
+ for(let i=0;i<60;i++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:${c.left+c.width/2}px;top:${c.top+c.height/2}px;background:${cs[i%4]}`;document.body.append(b);
+ const x=(Math.random()-.5)*innerWidth*.95,y=-120-Math.random()*300,z=Math.random()*900;
+ b.animate([{transform:'none'},{transform:`translate(${x*.7}px,${y}px) rotate(${z/2}deg)`,offset:.35,easing:'ease-in'},{transform:`translate(${x}px,${innerHeight*.6}px) rotate(${z}deg)`,opacity:0}],{duration:1800+Math.random()*1200,easing:'ease-out'}).onfinish=()=>b.remove()}
+}
+// Video: si sblocca l'audio nel tocco, poi parte dopo aver visto il biglietto
+const vid=$('vid'),dlg=$('dlg');let wait=0;
+function film(){
+ clearTimeout(wait);const p=vid.play();if(p)p.then(()=>{if(!dlg.open){vid.pause();vid.currentTime=0}}).catch(()=>{});
+ wait=setTimeout(show,2200);
+}
+function show(){clearTimeout(wait);if(!open)return;if(!dlg.open)dlg.showModal();$('big').hidden=true;vid.currentTime=0;const p=vid.play();if(p)p.catch(()=>{if(dlg.open)$('big').hidden=false})}
+vid.onplaying=()=>{$('big').hidden=true};
+vid.onended=()=>dlg.close();
+dlg.onclose=()=>{vid.pause();$('watch').focus()};
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+$('shut').onclick=()=>dlg.close();$('watch').onclick=$('big').onclick=show;
+$('skip').onclick=reveal;
+$('flip').onclick=()=>{clearTimeout(wait);turn(!card.classList.contains('flip'))};
+$('again').onclick=()=>{clearTimeout(wait);state(false);foil();$('skip').focus()};
+let size='';
+const ro=new ResizeObserver(()=>{const s=cv.clientWidth+'x'+cv.clientHeight;if(s!==size&&!open){size=s;foil()}});ro.observe(cv);
+document.fonts?.load('40px "Bowlby One"').then(()=>{if(!open&&!cells.size)foil()}).catch(()=>{});
+// Conto alla rovescia: 29 maggio 2027, 21:00 ora italiana
+const T=Date.parse('2027-05-29T21:00:00+02:00');
+function tick(){const s=Math.floor((T-Date.now())/1000),c=$('count');
+ if(s<=0){c.innerHTML=s>-10800?'<b>Si comincia!</b>':'<b>Che serata!</b>';return}
+ const v=[[Math.floor(s/86400),'giorni','giorno'],[Math.floor(s/3600)%24,'ore','ora'],[Math.floor(s/60)%60,'minuti','minuto'],[s%60,'secondi','secondo']];
+ c.innerHTML=v.map(a=>`<span><b>${a[0]}</b>${a[0]===1?a[2]:a[1]}</span>`).join('')}
+tick();setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
